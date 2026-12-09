@@ -23,8 +23,6 @@ import java.util.StringJoiner;
 public class SearchTool extends TypedTool<SearchTool.Args> {
 
   private static final int MAX_LIMIT = 50;
-  // Space and version only. body.storage makes /rest/api/search materialize every hit,
-  // and this tool returns the excerpt instead of that body. Full text is get_page.
   private static final String EXPAND = "content.space,content.version";
 
   public record Args(
