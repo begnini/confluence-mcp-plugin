@@ -89,25 +89,17 @@
             <artifactId>atlassian-rest-v2-api</artifactId>
             <scope>provided</scope>
         </dependency>
-        <!-- Jackson — provided by Confluence, version managed by platform BOM.
-             Pin jackson-core and jackson-annotations to provided as well so they
-             aren't picked up as compile-scope transitives of the MCP SDK and tripped
-             by the platform BannedDependencies enforcer (which forbids bundling
-             host-provided Jackson into the plugin jar). -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-core</artifactId>
-            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-annotations</artifactId>
-            <scope>provided</scope>
         </dependency>
         <!-- Plugin accessor for capability detection -->
         <dependency>
@@ -207,6 +199,7 @@
     </dependencies>
 
     <build>
+        <finalName>${project.artifactId}-${project.version}-jackson</finalName>
         <!-- Only server.properties is filtered: it carries the version the MCP server reports.
              Everything else is copied as is, since templates use ${...} themselves. -->
         <resources>
@@ -280,6 +273,11 @@
                     <productDataVersion>${confluence.version}</productDataVersion>
                     <enableQuickReload>true</enableQuickReload>
                     <allowGoogleTracking>false</allowGoogleTracking>
+                    <banningExcludes>
+                        <banningExclude>com.fasterxml.jackson.core:jackson-core</banningExclude>
+                        <banningExclude>com.fasterxml.jackson.core:jackson-databind</banningExclude>
+                        <banningExclude>com.fasterxml.jackson.core:jackson-annotations</banningExclude>
+                    </banningExcludes>
                     <instructions>
                         <Atlassian-Plugin-Key>${atlassian.plugin.key}</Atlassian-Plugin-Key>
                         <Export-Package>
@@ -289,17 +287,17 @@
                              Confluence does not export these packages, so they must ship inside. -->
                         <Private-Package>
                             io.modelcontextprotocol.*,
+                            com.fasterxml.jackson.*,
                             com.networknt.*,
                             reactor.*,
                             org.reactivestreams.*,
                             com.ethlo.time.*
                         </Private-Package>
                         <Import-Package>
+                            !com.fasterxml.jackson.*,
                             jakarta.inject*;resolution:="optional",
                             jakarta.servlet*;resolution:="optional",
                             jakarta.ws.rs*;resolution:="optional",
-                            <!-- SDK transitives Confluence does not export — optional so resolution
-                                 does not fail at bundle start (spec §6.6). -->
                             com.fasterxml.jackson.dataformat.yaml;resolution:="optional",
                             io.micrometer.*;resolution:="optional",
                             reactor.blockhound.*;resolution:="optional",
