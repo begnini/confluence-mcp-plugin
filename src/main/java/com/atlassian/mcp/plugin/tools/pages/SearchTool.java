@@ -23,7 +23,9 @@ import java.util.StringJoiner;
 public class SearchTool extends TypedTool<SearchTool.Args> {
 
   private static final int MAX_LIMIT = 50;
-  private static final String EXPAND = "content.space,content.version,content.body.storage";
+  // Space and version only. body.storage makes /rest/api/search materialize every hit,
+  // and this tool returns the excerpt instead of that body. Full text is get_page.
+  private static final String EXPAND = "content.space,content.version";
 
   public record Args(
       @ToolArg(
@@ -70,7 +72,9 @@ public class SearchTool extends TypedTool<SearchTool.Args> {
 
   @Override
   public String description() {
-    return "Search Confluence content using simple terms or CQL.";
+    return "Search Confluence content using simple terms or CQL. "
+        + "Each hit includes the search excerpt, not the page body. "
+        + "Use get_page to read a page.";
   }
 
   @Override

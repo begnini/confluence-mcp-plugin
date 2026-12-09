@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.6] - 2026-12-09
+
+Requires Confluence Data Center 10.2.19.
+
+### Fixed
+
+- **Search no longer asks Confluence for `content.body.storage`.** `/rest/api/search` was materializing the full storage body of every hit, then the tool replaced that body with the excerpt. A lookup by id spent minutes in that expand and returned a few hundred bytes. Search now expands `content.space` and `content.version` only. The full page is `get_page`.
+
 ## [1.3.5] - 2026-11-09
 
 Requires Confluence Data Center 10.2.19.
